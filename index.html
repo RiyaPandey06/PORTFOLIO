@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Riya Pandey - Portfolio</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --bg: #0f0a1e;
+            --bg-soft: #1a1230;
+            --card: #1e1636;
+            --text: #ece8f5;
+            --muted: #a89bc4;
+            --accent: #a855f7;
+            --accent2: #ec4899;
+            --gold: #fbbf24;
+            --border: #2d2148;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        /* Animated background glow */
+        body::before {
+            content: '';
+            position: fixed;
+            top: -20%;
+            left: -10%;
+            width: 60%;
+            height: 60%;
+            background: radial-gradient(circle, rgba(168,85,247,0.15), transparent 70%);
+            z-index: -1;
+            animation: float 12s ease-in-out infinite;
+        }
+        body::after {
+            content: '';
+            position: fixed;
+            bottom: -20%;
+            right: -10%;
+            width: 60%;
+            height: 60%;
+            background: radial-gradient(circle, rgba(236,72,153,0.13), transparent 70%);
+            z-index: -1;
+            animation: float 15s ease-in-out infinite reverse;
+        }
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0); }
+            50% { transform: translate(40px, 40px); }
+        }
+
+        /* Navbar */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 18px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(15,10,30,0.75);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+            z-index: 100;
+        }
+        nav .logo {
+            font-weight: 700;
+            font-size: 1.3rem;
+            background: linear-gradient(90deg, var(--accent), var(--accent2));
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        nav ul { display: flex; list-style: none; gap: 30px; }
+        nav ul li a {
+            color: var(--muted);
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: color 0.3s;
+        }
+        nav ul li a:hover { color: var(--accent); }
+
+        /* Hero */
+        header {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 8%;
+        }
+        .badge {
+            display: inline-block;
+            padding: 8px 20px;
+            border: 1px solid var(--border);
+            border-radius: 30px;
+            background: var(--bg-soft);
+            color: var(--gold);
+            font-size: 0.85rem;
+            font-weight: 500;
+            margin-bottom: 28px;
+            letter-spacing: 0.5px;
+        }
+        header h1 {
+            font-size: 3.6rem;
+            margin-bottom: 14px;
+            letter-spacing: -1px;
+        }
+        header h1 span {
+            background: linear-gradient(90deg, var(--accent), var(--accent2));
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .typed {
+            font-size: 1.4rem;
+            color: var(--accent2);
+            min-height: 34px;
+            margin-bottom: 20px;
+            font-weight: 500;
+        }
+        .cursor { display: inline-block; width: 3px; background: var(--accent2); animation: blink 0.8s infinite; }
+        @keyframes blink { 50% { opacity: 0; } }
+        header p.intro { max-width: 620px; color: var(--muted); margin-bottom: 30px; }
+        .btns { display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; }
+        .btn {
+            padding: 13px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .btn-primary {
+            background: linear-gradient(90deg, var(--accent), var(--accent2));
+            color: #fff;
+        }
+        .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 10px 25px rgba(168,85,247,0.45); }
+        .btn-outline {
+            border: 1px solid var(--accent);
+            color: var(--accent);
+        }
+        .btn-outline:hover { background: rgba(168,85,247,0.12); transform: translateY(-3px); }
+
+        /* Sections */
+        section { padding: 90px 8%; max-width: 1150px; margin: 0 auto; }
+        .section-title {
+            font-size: 2.2rem;
+            margin-bottom: 12px;
+            text-align: center;
+        }
+        .section-title span {
+            background: linear-gradient(90deg, var(--accent), var(--accent2));
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .section-sub { text-align: center; color: var(--muted); margin-bottom: 50px; }
+
+        /* About */
+        .about-content {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 40px;
+            color: var(--muted);
+        }
+        .about-content strong { color: var(--text); }
+
+        /* Skills */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 22px;
+        }
+        .skill-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 26px;
+            transition: transform 0.3s, border-color 0.3s;
+        }
+        .skill-card:hover { transform: translateY(-6px); border-color: var(--accent); }
+        .skill-card h3 { color: var(--accent); margin-bottom: 14px; font-size: 1.1rem; }
+        .skill-card ul { list-style: none; }
+        .skill-card ul li {
+            padding: 5px 0;
+            color: var(--muted);
+            position: relative;
+            padding-left: 20px;
+        }
+        .skill-card ul li::before {
+            content: '▹';
+            position: absolute;
+            left: 0;
+            color: var(--accent2);
+        }
+
+        /* Interests inline list */
+        .interests { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 30px; }
+        .interests span {
+            background: var(--bg-soft);
+            border: 1px solid var(--border);
+            padding: 8px 18px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            color: var(--muted);
+        }
+
+        /* Projects */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 26px;
+        }
+        .project-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            overflow: hidden;
+            transition: transform 0.35s, box-shadow 0.35s;
+            display: flex;
+            flex-direction: column;
+        }
+        .project-card:hover { transform: translateY(-8px); box-shadow: 0 15px 40px rgba(0,0,0,0.55); }
+        .project-banner {
+            height: 120px;
+            background: linear-gradient(135deg, var(--accent), var(--accent2));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+        }
+        .project-body { padding: 26px; flex: 1; display: flex; flex-direction: column; }
+        .project-body h3 { font-size: 1.25rem; margin-bottom: 12px; }
+        .project-body p { color: var(--muted); font-size: 0.93rem; margin-bottom: 16px; flex: 1; }
+        .tech-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+        .tech-tags span {
+            font-size: 0.75rem;
+            background: rgba(168,85,247,0.14);
+            color: var(--accent);
+            padding: 4px 12px;
+            border-radius: 12px;
+        }
+        .project-link {
+            color: var(--accent2);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+        .project-link:hover { text-decoration: underline; }
+
+        /* Contact */
+        #contact { text-align: center; }
+        .contact-links { display: flex; flex-wrap: wrap; gap: 18px; justify-content: center; margin-top: 30px; }
+        .contact-links a {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: var(--card);
+            border: 1px solid var(--border);
+            padding: 16px 28px;
+            border-radius: 14px;
+            text-decoration: none;
+            color: var(--text);
+            font-weight: 500;
+            transition: transform 0.3s, border-color 0.3s;
+        }
+        .contact-links a:hover { transform: translateY(-4px); border-color: var(--accent); color: var(--accent); }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            color: var(--muted);
+            border-top: 1px solid var(--border);
+            font-size: 0.9rem;
+        }
+
+        /* Scroll reveal */
+        .reveal { opacity: 0; transform: translateY(40px); transition: opacity 0.7s ease, transform 0.7s ease; }
+        .reveal.visible { opacity: 1; transform: translateY(0); }
+
+        @media (max-width: 768px) {
+            nav ul { display: none; }
+            header h1 { font-size: 2.4rem; }
+            section { padding: 60px 6%; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">Riya Pandey</div>
+        <ul>
+            <li><a href="#about">About</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <header>
+        <span class="badge">✦ Available for opportunities</span>
+        <h1>Hi, I'm <span>Riya Pandey</span></h1>
+        <div class="typed"><span id="typed-text"></span><span class="cursor">&nbsp;</span></div>
+        <p class="intro">
+            A Computer Science student who loves turning ideas into working software —
+            from AI-powered platforms to full-stack web apps built with the MERN stack.
+        </p>
+        <div class="btns">
+            <a href="#projects" class="btn btn-primary">View My Work</a>
+            <a href="Riya_Pandey.pdf" class="btn btn-outline" download>Download Resume</a>
+        </div>
+    </header>
+
+    <section id="about" class="reveal">
+        <h2 class="section-title">About <span>Me</span></h2>
+        <p class="section-sub">Get to know me a little better</p>
+        <div class="about-content">
+            <p>
+                I'm <strong>Riya Pandey</strong>, a motivated Computer Science &amp; Engineering student at
+                <strong>Pranveer Singh Institute of Technology, Kanpur</strong> (currently maintaining a
+                <strong>CGPA of 8.24</strong>). I have a genuine <strong>enthusiasm for technology</strong> — I enjoy
+                exploring how things work under the hood and building software that solves real problems, whether
+                that's a mental-health platform or an AI compiler that turns plain English into working applications.
+            </p>
+            <br>
+            <p>
+                My core strengths lie in <strong>Java, Python, and the MERN stack</strong>, along with a strong
+                foundation in Data Structures, Algorithms, and OOP. I'm passionate about problem-solving and love
+                the challenge of designing systems that are both reliable and elegant.
+            </p>
+            <br>
+            <p>
+                When I'm away from the keyboard, you'll usually find me <strong>cooking</strong> — I think it's a lot
+                like coding: a mix of creativity, precision, and experimenting until you get something great. That same
+                curiosity is what drives me to keep learning and growing as a software engineer.
+            </p>
+        </div>
+    </section>
+
+    <section id="skills" class="reveal">
+        <h2 class="section-title">Skills &amp; <span>Interests</span></h2>
+        <p class="section-sub">The tools I work with and the things I love</p>
+        <div class="skills-grid">
+            <div class="skill-card">
+                <h3>Languages</h3>
+                <ul>
+                    <li>Java</li>
+                    <li>Python</li>
+                    <li>C</li>
+                </ul>
+            </div>
+            <div class="skill-card">
+                <h3>Frontend</h3>
+                <ul>
+                    <li>HTML5 &amp; CSS3</li>
+                    <li>JavaScript</li>
+                    <li>React.js &amp; Next.js</li>
+                    <li>Tailwind CSS &amp; Bootstrap</li>
+                </ul>
+            </div>
+            <div class="skill-card">
+                <h3>Backend &amp; Databases</h3>
+                <ul>
+                    <li>Node.js &amp; Express.js</li>
+                    <li>MongoDB</li>
+                    <li>MySQL &amp; PostgreSQL</li>
+                </ul>
+            </div>
+            <div class="skill-card">
+                <h3>Tools &amp; Concepts</h3>
+                <ul>
+                    <li>Git &amp; GitHub</li>
+                    <li>Data Structures &amp; Algorithms</li>
+                    <li>OOP &amp; RESTful APIs</li>
+                </ul>
+            </div>
+        </div>
+        <div class="interests">
+            <span>🤖 Artificial Intelligence</span>
+            <span>💡 Problem Solving</span>
+            <span>🌐 Web Development</span>
+            <span>📚 Learning New Tech</span>
+            <span>🍳 Cooking</span>
+        </div>
+    </section>
+
+    <section id="projects" class="reveal">
+        <h2 class="section-title">My <span>Projects</span></h2>
+        <p class="section-sub">Some things I've built</p>
+        <div class="projects-grid">
+
+            <div class="project-card">
+                <div class="project-banner">🧠</div>
+                <div class="project-body">
+                    <h3>Phobophobia</h3>
+                    <p>
+                        A full-stack mental health platform that helps users manage phobias through guided self-help
+                        tools, improving user engagement by 40%. Features an AI-powered chatbot that generates
+                        personalized therapy plans from structured questionnaires, boosting retention by 35%.
+                    </p>
+                    <div class="tech-tags">
+                        <span>MERN Stack</span><span>AI Chatbot</span><span>MongoDB</span><span>React</span>
+                    </div>
+                    <span class="project-link">Private Project</span>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-banner">⚙️</div>
+                <div class="project-body">
+                    <h3>AI App Generator — DynamicAI Builder</h3>
+                    <p>
+                        A metadata-driven application runtime that converts JSON configuration into a working app:
+                        generated UI, user-scoped CRUD APIs, persisted records, validation, workflows, and graceful
+                        handling of broken configs. Includes CSV import, notifications, and multi-language support.
+                    </p>
+                    <div class="tech-tags">
+                        <span>Next.js</span><span>TypeScript</span><span>PostgreSQL</span><span>Prisma</span>
+                    </div>
+                    <a class="project-link" href="https://github.com/RiyaPandey06/AI-APP-GENERATOR" target="_blank">View on GitHub →</a>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-banner">🔧</div>
+                <div class="project-body">
+                    <h3>AI Compiler</h3>
+                    <p>
+                        A multi-stage AI-powered pipeline that converts natural language product requirements into
+                        structured, validated, and executable app configurations: intent → architecture → schemas →
+                        validation → repair → runtime preview. Includes a cross-layer validator and targeted repair engine.
+                    </p>
+                    <div class="tech-tags">
+                        <span>JavaScript</span><span>Compiler Design</span><span>Validation</span><span>Runtime Rendering</span>
+                    </div>
+                    <a class="project-link" href="https://github.com/RiyaPandey06/AI-COMPILER" target="_blank">View on GitHub →</a>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="contact" class="reveal">
+        <h2 class="section-title">Get In <span>Touch</span></h2>
+        <p class="section-sub">Let's connect — I'm open to opportunities and collaborations!</p>
+        <div class="contact-links">
+            <a href="mailto:riyapandey061108@gmail.com">✉️ riyapandey061108@gmail.com</a>
+            <a href="tel:+919696070896">📞 +91 96960 70896</a>
+            <a href="https://www.linkedin.com/in/riya-pandey-5661b2412" target="_blank">💼 LinkedIn</a>
+            <a href="https://github.com/RiyaPandey06" target="_blank">💻 GitHub</a>
+        </div>
+    </section>
+
+    <footer>
+        © 2026 Riya Pandey · Built with HTML, CSS &amp; JavaScript
+    </footer>
+
+    <script>
+        // Typing effect
+        const roles = ["Full-Stack Developer", "AI Enthusiast", "MERN Stack Developer", "CS Student & Problem Solver"];
+        const el = document.getElementById("typed-text");
+        let roleIndex = 0, charIndex = 0, deleting = false;
+
+        function type() {
+            const current = roles[roleIndex];
+            if (!deleting) {
+                el.textContent = current.substring(0, charIndex + 1);
+                charIndex++;
+                if (charIndex === current.length) {
+                    deleting = true;
+                    setTimeout(type, 1600);
+                    return;
+                }
+            } else {
+                el.textContent = current.substring(0, charIndex - 1);
+                charIndex--;
+                if (charIndex === 0) {
+                    deleting = false;
+                    roleIndex = (roleIndex + 1) % roles.length;
+                }
+            }
+            setTimeout(type, deleting ? 55 : 95);
+        }
+        type();
+
+        // Scroll reveal
+        const reveals = document.querySelectorAll(".reveal");
+        const observer = new IntersectionObserver(entries => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) entry.target.classList.add("visible");
+            });
+        }, { threshold: 0.15 });
+        reveals.forEach(r => observer.observe(r));
+    </script>
+
+</body>
+</html>
